@@ -1,0 +1,188 @@
+<main class="language-switch-page">
+  <div class="background-orb orb-one"></div>
+  <div class="background-orb orb-two"></div>
+
+  <section class="language-switch-card">
+    <header class="card-header">
+      <div class="header-copy">
+        <p class="eyebrow">Form.io Reproduction Workspace</p>
+        <h1 class="page-title">Language Switch Visual Test Bench</h1>
+        <p class="page-subtitle">
+          A polished UI wrapper for validating Form.io language behavior with the same wiring logic.
+        </p>
+      </div>
+
+      <aside class="header-meta">
+        <span class="meta-label">Form Name</span>
+        <span class="meta-value">{{ formConfig.formName }}</span>
+        <span class="meta-url">{{ formConfig.formioFormUrl }}</span>
+      </aside>
+    </header>
+
+    <section class="control-panel">
+      <div class="panel-title-wrap">
+        <p class="panel-title">Language Control</p>
+        <p class="panel-note">Toggle language and observe the rendered form behavior.</p>
+      </div>
+
+      <div class="language-buttons" role="group" aria-label="Language switch">
+        <button
+          type="button"
+          class="language-button"
+          [class.language-button-active]="selectedLanguage === 'en'"
+          (click)="switchLanguage('en')"
+        >
+          English
+        </button>
+        <button
+          type="button"
+          class="language-button"
+          [class.language-button-active]="selectedLanguage === 'es'"
+          (click)="switchLanguage('es')"
+        >
+          Spanish
+        </button>
+      </div>
+
+      <p class="current-language-pill">
+        <span class="pill-label">Active Language</span>
+        <span class="pill-value">{{ selectedLanguage | uppercase }}</span>
+      </p>
+
+      <div class="info-actions">
+        <button type="button" class="info-button issue-button" (click)="openInfoDrawer('issue')">
+          Current Issue Brief
+        </button>
+        <button type="button" class="info-button readme-button" (click)="openInfoDrawer('readme')">
+          Project Readme
+        </button>
+      </div>
+    </section>
+
+    <p *ngIf="isLoading" class="state-message state-loading">Loading Form.io i18n resources...</p>
+    <p *ngIf="loadError" class="state-message state-error">{{ loadError }}</p>
+
+    <section *ngIf="!isLoading && !loadError" class="form-shell">
+      <div class="form-shell-header">
+        <h2 class="form-shell-title">Rendered Form</h2>
+        <span class="form-status-pill">Live</span>
+      </div>
+
+      <div class="form-container">
+        <formio
+          #formioComponent
+          [src]="formConfig.formioFormUrl"
+          [language]="language[formConfig.taskId]"
+          [options]="options"
+          (render)="onFormioRender()"
+        ></formio>
+      </div>
+    </section>
+  </section>
+
+  <div class="drawer-backdrop" [class.drawer-backdrop-open]="isInfoDrawerOpen" (click)="closeInfoDrawer()"></div>
+
+  <aside class="info-drawer" [class.info-drawer-open]="isInfoDrawerOpen" aria-modal="true" role="dialog">
+    <header class="info-drawer-header">
+      <h2 class="info-drawer-title">{{ infoDrawerMode === 'issue' ? 'Issue Details for Form.io Team' : 'Project Readme' }}</h2>
+      <button type="button" class="drawer-close-button" (click)="closeInfoDrawer()" aria-label="Close panel">
+        ×
+      </button>
+    </header>
+
+    <div class="info-drawer-body">
+      <ng-container *ngIf="infoDrawerMode === 'issue'">
+        <section class="info-section">
+          <h3>Observed Regression in Current Stack</h3>
+          <p>
+            To observe the issue, switch between <strong>English</strong> and <strong>Spanish</strong> using the language
+            buttons above the rendered form.
+          </p>
+          <ul>
+            <li>
+              In the new version stack, the rendered form
+              (<code>https://formstest.zenople.com/authoring-zenople/prescreentest</code>) no longer translates labels
+              like <code>yes</code> and <code>no</code> in radio/text components, even though this worked previously.
+            </li>
+            <li>
+              In the same form, some labels do translate when language is switched, but <code>yes</code>/<code>no</code>
+              values still remain plain and do not follow the selected language.
+            </li>
+            <li>
+              Even in English mode, expected normalization is missing (for example <code>yes</code> should be
+              <code>Yes</code> and <code>no</code> should be <code>No</code>), which also worked in previous versions.
+            </li>
+            <li>
+              Previously, many forms relied on <code>conditional value</code> of <code>instance.options.language</code> changing with language switch;
+              in the new version it often stays stale while <code>instance.root.options.language</code> updates.
+            </li>
+            <li>
+              This is a regression for our existing forms that already include conditional logic tied to
+              <code>instance.options.language</code>, and it did not occur in the older working implementation.
+            </li>
+            <li>
+              For visibility, the sample form also includes two text fields that render language values from
+              <code>instance.options.language</code> and <code>instance.root.options.language</code>.
+            </li>
+            <li>
+              We have confirmed this behavior for radio/text component labels and values in this sample; other component
+              types were not fully verified yet and may be affected in the same way.
+            </li>
+          </ul>
+        </section>
+
+        <section class="info-section">
+          <h3>Why This Sample Exists</h3>
+          <p>
+            This application was built solely as a focused reproduction for the Form.io team to quickly run and inspect
+            this language-switch behavior. <code>It is not intended for any other purpose.</code>
+          </p>
+        </section>
+      </ng-container>
+
+      <ng-container *ngIf="infoDrawerMode === 'readme'">
+        <section class="info-section">
+          <h3>Stack Versions</h3>
+          <ul>
+            <li><strong>Angular CLI:</strong> 20.3.18</li>
+            <li><strong>@angular/core:</strong> 20.3.18</li>
+            <li><strong>&#64;formio/angular:</strong> ^9.0.1 (resolves to 9.0.2)</li>
+            <li><strong>&#64;formio/js:</strong> 5.4.3</li>
+          </ul>
+        </section>
+
+        <section class="info-section">
+          <h3>Form Setup</h3>
+          <ul>
+            <li><strong>Form Name:</strong> {{ formConfig.formName }}</li>
+            <li><strong>Form URL:</strong> {{ formConfig.formioFormUrl }}</li>
+            <li><strong>Language Options:</strong> English and Spanish</li>
+          </ul>
+        </section>
+
+        <section class="info-section">
+          <h3>Language Resource Retrieval</h3>
+          <ul>
+            <li>
+              API Endpoint:
+              <code>https://zenoplelatestapi.aqore.com/api/Common/GeneratedResource</code>
+            </li>
+            <li>Culture list emitted as: <code>en</code>, <code>es</code></li>
+            <li>Resources mapped into Form.io options as: <code>this.options = &#123; i18n: localeData &#125;</code></li>
+          </ul>
+        </section>
+
+        <section class="info-section">
+          <h3>How Language Switch Works in This App</h3>
+          <ul>
+            <li>Start by switching between <code>English</code> and <code>Spanish</code> to observe behavior in the rendered form.</li>
+            <li>Language buttons trigger <code>changeLanguage('en'|'es')</code>.</li>
+            <li>Language event emits through <code>language[taskId].emit(currentLanguage)</code>.</li>
+            <li>Form.io receives language via <code>[language]</code> input binding on the rendered form.</li>
+            <li>The sample keeps the same event-emitter pattern as the original Application.</li>
+          </ul>
+        </section>
+      </ng-container>
+    </div>
+  </aside>
+</main>
