@@ -93,40 +93,25 @@
     <div class="info-drawer-body">
       <ng-container *ngIf="infoDrawerMode === 'issue'">
         <section class="info-section">
-          <h3>Observed Regression in Current Stack</h3>
+          <h3>Observed Issues with &#64;formio/angular 11.0.0 / &#64;formio/js 5.7.1</h3>
           <p>
-            To observe the issue, switch between <strong>English</strong> and <strong>Spanish</strong> using the language
-            buttons above the rendered form.
+            To observe these, switch between <strong>English</strong> and <strong>Spanish</strong> using the language
+            buttons above the rendered form
+            (<code>https://formstest.zenople.com/authoring-zenople/prescreentest</code>).
           </p>
           <ul>
             <li>
-              In the new version stack, the rendered form
-              (<code>https://formstest.zenople.com/authoring-zenople/prescreentest</code>) no longer translates labels
-              like <code>yes</code> and <code>no</code> in radio/text components, even though this worked previously.
+              <strong>Yes/No radio, English translation not applied:</strong> in English the radio options show the raw
+              values <code>yes</code>/<code>no</code> instead of the translated <code>Yes</code>/<code>No</code>.
+              Spanish translates correctly.
             </li>
             <li>
-              In the same form, some labels do translate when language is switched, but <code>yes</code>/<code>no</code>
-              values still remain plain and do not follow the selected language.
+              <strong>Checkbox shows a double asterisk:</strong> the required checkbox renders two <code>*</code>
+              markers instead of one.
             </li>
             <li>
-              Even in English mode, expected normalization is missing (for example <code>yes</code> should be
-              <code>Yes</code> and <code>no</code> should be <code>No</code>), which also worked in previous versions.
-            </li>
-            <li>
-              Previously, many forms relied on <code>conditional value</code> of <code>instance.options.language</code> changing with language switch;
-              in the new version it often stays stale while <code>instance.root.options.language</code> updates.
-            </li>
-            <li>
-              This is a regression for our existing forms that already include conditional logic tied to
-              <code>instance.options.language</code>, and it did not occur in the older working implementation.
-            </li>
-            <li>
-              For visibility, the sample form also includes two text fields that render language values from
-              <code>instance.options.language</code> and <code>instance.root.options.language</code>.
-            </li>
-            <li>
-              We have confirmed this behavior for radio/text component labels and values in this sample; other component
-              types were not fully verified yet and may be affected in the same way.
+              <strong>Hidden label still shows an asterisk:</strong> on a required field with its label hidden, a lone
+              <code>*</code> still renders above the field.
             </li>
           </ul>
         </section>
@@ -146,8 +131,10 @@
           <ul>
             <li><strong>Angular CLI:</strong> 20.3.18</li>
             <li><strong>@angular/core:</strong> 20.3.18</li>
-            <li><strong>&#64;formio/angular:</strong> ^9.0.1 (resolves to 9.0.2)</li>
-            <li><strong>&#64;formio/js:</strong> 5.4.3</li>
+            <li><strong>&#64;formio/angular:</strong> 11.0.0</li>
+            <li><strong>&#64;formio/js:</strong> 5.7.1</li>
+            <li><strong>&#64;angular/elements / &#64;angular/animations:</strong> 20.3.18</li>
+            <li><strong>ngx-bootstrap:</strong> 20.0.2</li>
           </ul>
         </section>
 

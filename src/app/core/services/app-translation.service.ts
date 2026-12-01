@@ -17,7 +17,7 @@ export class AppTranslationService {
   cultureList = new BehaviorSubject<CultureOption[] | null>(null);
   private _languageChanged = new BehaviorSubject<string | null>(null);
   private currentLang = 'en';
-  private generatedResourceApi = 'https://zenoplelatestapi.aqore.com/api/Common/GeneratedResource';
+  private generatedResourceApi = 'https://zenopleapitest.aqore.com/api/Common/GeneratedResource';
 
   constructor(private httpClient: HttpClient) {}
 

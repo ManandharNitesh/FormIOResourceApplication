@@ -26,7 +26,7 @@ export class App implements OnInit, OnDestroy {
   formConfig: FormioDemoConfig = {
     taskId: 1,
     formName: 'Pre-Screening Form',
-    formioFormUrl: 'https://formstest.zenople.com/authoring-zenople/prescreentest'
+    formioFormUrl: 'https://formstest.zenople.com/authoring-zenople/prescreentesting'
   };
 
   language: EventEmitter<string>[] = [];

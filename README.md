@@ -9,8 +9,10 @@ It is not intended for any other purpose.
 
 - Angular CLI: `20.3.18`
 - Angular core/common/compiler/forms/platform-browser/router: `20.3.18`
-- `@formio/angular`: `^9.0.1` (resolves to `9.0.2`)
-- `@formio/js`: `5.4.3`
+- `@formio/angular`: `11.0.0`
+- `@formio/js`: `5.7.1`
+- `@angular/elements`, `@angular/animations`: `20.3.18` (required by `@formio/angular` 11)
+- `ngx-bootstrap`: `20.0.2` (required by `@formio/angular` 11)
 - RxJS: `~7.8.0`
 - TypeScript: `~5.9.2`
 
@@ -52,3 +54,5 @@ It is not intended for any other purpose.
   ```bash
   npm start -- --port 4300
   ```
+  Note: the language resource API only allows CORS requests from `http://localhost:4200`.
+  On any other port the browser blocks the response and the form falls back to empty translations.
